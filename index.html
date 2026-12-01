@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For You, My Everything</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <audio id="bg-music">
+        <source src="assets/lagu" type="audio/mpeg">
+    </audio>
+
+    <div class="petals" id="petals-container"></div>
+
+    <div id="cover-screen" onclick="showPopup()">
+        <div class="gift-box" id="gift-icon">🤍</div>
+        <div class="tap-text" id="tap-text">surprise for my love🤍</div>
+    </div>
+
+    <div id="popup-overlay" class="hidden">
+    <div id="popup-box">
+        <h3 class="serif">Do you really want to open this surprise? 🥺</h3>
+        <div class="popup-buttons">
+            <button id="btn-yes" class="popup-btn" onclick="confirmOpenGift()">Yes my baby 🤍</button>
+            <button id="btn-no" class="popup-btn">No,let's skip it for now 😜</button>
+        </div>
+    </div>
+</div>
+
+    <div id="main-content">
+        
+        <div class="music-widget">
+            <div class="music-top">
+                <img id="player-cover" src="assets/cover lagu/IMG_7149.JPG.jpeg" alt="Album Art">
+                <div class="music-info">
+                    <span class="title" id="player-title">P.S I Love You</span>
+                    <span class="artist" id="player-artist">Paul Partohap</span>
+                </div>
+            </div>
+
+            <div class="progress-wrapper">
+    <input type="range" id="seek-bar" value="0" min="0" max="100" step="0.1">
+    <div class="time-display">
+        <span id="current-time">0:00</span>
+        <span id="duration">0:00</span>
+    </div>
+</div>
+
+            <div class="controls">
+                <span onclick="prevSong()">⏮</span>
+                <span id="play-pause-btn" onclick="toggleMusic()">⏸</span>
+                <span onclick="nextSong()">⏭</span>
+            </div>
+        </div>
+
+        <section class="hero-section">
+            <p class="subtitle">A love message for the one who holds my heart🤍</p>
+            <h1 class="title-main serif">For you<br>The one who holds my heart</h1>
+            <h1 class="title-main serif">Zahirah</h1>
+            <img src="assets/foto/IMG_9582.JPG.jpeg" alt="The one who hold my heart" style="width: 160px; height: 160px; object-fit: cover; border-radius: 50%; border: 3px solid rgba(255, 255, 255, 0.2); box-shadow: 0 0 25px rgba(229,115,115,0.4); margin-bottom: 25px;">
+            <p class="text-body" style="margin-top:10px;">Every flower petal holds a whisper of how much you mean to me.</p>
+            <div style="font-size: 24px; margin-top:20px;">🌸</div>
+            <button class="next-btn" onclick="nextSection(this)">🤍</button>
+        </section>
+
+        <section>
+            <p class="subtitle">our melodies</p>
+            <h2 class="title-sub serif">The song that reminds me of you</h2>
+            <p class="subtitle">Click the cover art to change the song</p>
+            <div class="playlist-grid">
+
+                 <div class="photo-item" style="cursor: pointer;" onclick="changeSong('assets/lagu/P.S. I LOVE YOU [RumTrTLv-Ks].mp3', 'P.S I Love You', 'Paul Partohap', 'assets/cover lagu/IMG_7149.JPG.jpeg')">
+                    <img src="assets/cover lagu/IMG_7149.JPG.jpeg" alt="Cover P.S I Love You" style="filter: none;">
+                    <p class="photo-caption" style="font-size: 16px; margin-top: 10px; color: #fff; font-family: 'Montserrat', sans-serif;">P.S I Love You</p>
+                    <p style="font-size: 11px; color: var(--text-muted);">Paul Partohap</p>
+                </div>
+
+                <div class="photo-item" style="cursor: pointer;" onclick="changeSong('assets/lagu/Daniel Caesar - Best Part (feat. H.E.R.).mp3', 'Best Part (feat. H.E.R.)', 'Daniel Caesar', 'assets/cover lagu/best part cover.jpg')">
+                    <img src="assets/cover lagu/best part cover.jpg" alt="Cover Best Part (feat. H.E.R.)" style="filter: none;">
+                    <p class="photo-caption" style="font-size: 16px; margin-top: 10px; color: #fff; font-family: 'Montserrat', sans-serif;">Best Part (feat. H.E.R.)</p>
+                    <p style="font-size: 11px; color: var(--text-muted);">Daniel Caesar</p>
+                </div>
+
+                <div class="photo-item" style="cursor: pointer;" onclick="changeSong('assets/lagu/BEAUTiFUL [D3tDE15UaTs].mp3', 'Beautiful', 'Paul Partohap', 'assets/cover lagu/IMG_7147.JPG.jpeg')">
+                    <img src="assets/cover lagu/IMG_7147.JPG.jpeg" alt="Cover Beautiful" style="filter: none;">
+                    <p class="photo-caption" style="font-size: 16px; margin-top: 10px; color: #fff; font-family: 'Montserrat', sans-serif;">Beautiful</p>
+                    <p style="font-size: 11px; color: var(--text-muted);">Paul Partohap</p>
+                </div>
+                
+                <div class="photo-item" style="cursor: pointer;" onclick="changeSong('assets/lagu/Thank You For Everything [ATPVrPcjO9s].mp3', 'Thank You For Everything', 'Diego Gonzalez', 'assets/cover lagu/IMG_7148.JPG.jpeg')">
+                    <img src="assets/cover lagu/IMG_7148.JPG.jpeg" alt="Cover Thank You For Everything" style="filter: none;">
+                    <p class="photo-caption" style="font-size: 16px; margin-top: 10px; color: #fff; font-family: 'Montserrat', sans-serif;">Thank You For Everthing</p>
+                    <p style="font-size: 11px; color: var(--text-muted);">Diego Gonzalez</p>
+                </div>
+
+                <div class="photo-item" style="cursor: pointer;" onclick="changeSong('assets/lagu/Virgoun - Bukti.mp3', 'Bukti', 'Virgoun', 'assets/cover lagu/IMG_7143.JPG.jpeg')">
+                    <img src="assets/cover lagu/IMG_7143.JPG.jpeg" alt="Cover Bukti" style="filter: none;">
+                    <p class="photo-caption" style="font-size: 16px; margin-top: 10px; color: #fff; font-family: 'Montserrat', sans-serif;">Bukti</p>
+                    <p style="font-size: 11px; color: var(--text-muted);">Virgoun</p>
+                </div>
+
+            </div>
+            <button class="next-btn" onclick="nextSection(this)">🤍</button>
+        </section>
+
+        <section>
+            <p class="subtitle">🌸 from my heart 🌸</p>
+            <h2 class="title-sub serif">You are my<br>wildest dream<br>come true.</h2>
+            <p class="text-body">
+                In a world full of ordinary moments, you are the extraordinary one. The way you laugh, the way you care, the way you simply exist — it fills every corner of my world with something I never knew I needed.<br><br>
+                These flowers are not enough. No words ever could be. But they carry every unspoken feeling I hold for you, pressed between their petals like tiny love letters waiting to be found.<br><br> All I Want Is You.
+            </p>
+            <p class="serif" style="margin-top: 40px; font-style: italic; font-size: 24px; color: var(--text-muted);">
+                - Always You -
+            </p>
+            <button class="next-btn" onclick="nextSection(this)">🤍</button>
+        </section>
+
+        <section>
+            <p class="subtitle">there's still so much I can't put into words but here are a few reasons</p>
+            <h2 class="title-sub serif">Why I Love You</h2>
+            <div class="reasons-grid">
+                <div class="card"><div class="card-icon">✨</div><h3 class="serif">Your Smile</h3><p>It lights up every room and every corner of my heart simultaneously.</p></div>
+                <div class="card"><div class="card-icon">🌟</div><h3 class="serif">Your Soul</h3><p>Rare, genuine, and more beautiful than any flower ever grown.</p></div>
+                <div class="card"><div class="card-icon">💖</div><h3 class="serif">Your Kindness</h3><p>The way you love the world makes me want to be better every single day.</p></div>
+                <div class="card"><div class="card-icon">🎵</div><h3 class="serif">Your Laughter</h3><p>The best sound in existence. My favourite melody, always.</p></div>
+                <div class="card"><div class="card-icon">💪</div><h3 class="serif">Your Strength</h3><p>You carry so much grace through everything. I admire you endlessly.</p></div>
+                <div class="card"><div class="card-icon">🌸</div><h3 class="serif">Simply You</h3><p>Every version of you, every moment - you are more than enough.</p></div>
+            </div>
+            <button class="next-btn" onclick="nextSection(this)">🤍</button>
+        </section>
+
+        <section>
+            <p class="subtitle">Time may have stopped behind the lens,but the feeling has never faded with time.</p>
+            <h2 class="title-sub serif">Baby You're<br>Divine</h2>
+            <div class="photo-grid">
+                <div class="photo-item"><img src="assets/foto/IMG_5613.JPG.jpeg" alt="You"><p class="photo-caption">you</p></div>
+                <div class="photo-item"><img src="assets/foto/IMG_5897.JPG.jpeg" alt="Are"><p class="photo-caption">are</p></div>
+                <div class="photo-item"><img src="assets/foto/IMG_6128.JPG.jpeg" alt="So"><p class="photo-caption">so</p></div>
+                <div class="photo-item"><img src="assets/foto/IMG_6692.JPG.jpeg" alt="Beautiful"><p class="photo-caption">beautiful</p></div>
+                <div class="photo-item"><img src="assets/foto/IMG_6712.JPG.jpeg" alt="Like"><p class="photo-caption">like</p></div>
+                <div class="photo-item"><img src="assets/foto/IMG_6984.JPG.jpeg" alt="An"><p class="photo-caption">an</p></div>
+                <div class="photo-item"><img src="assets/foto/IMG_6199.JPG.jpeg" alt="Angel"><p class="photo-caption">angel</p></div>
+                <div class="photo-item"><img src="assets/foto/IMG_7004.JPG.jpeg" alt="🤍"><p class="photo-caption">🤍</p></div>
+            </div>
+            <button class="next-btn" onclick="nextSection(this)">🤍</button>
+        </section>
+
+        <section>
+            <p class="subtitle">our memories</p>
+            <h2 class="title-sub serif">Memories That Last Forever</h2>
+            <div class="video-grid" style="margin-top: 30px;">
+                <div class="video-container" style="margin: 0; max-width: 100%;">
+                     <img src="assets/foto/WhatsApp Image 2026-12-01 at 00.11.35 (1).jpeg" style="width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block;">
+                </div>
+                <div class="video-container" style="margin: 0; max-width: 100%;">
+                    <img src="assets/foto/WhatsApp Image 2026-11-30 at 22.25.06.jpeg" style="width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block;">
+                </div>
+                <div class="video-container" style="margin: 0; max-width: 100%;">
+                    <img src="assets/foto/WhatsApp Image 2026-12-01 at 00.11.35.jpeg" style="width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block;">
+                </div>
+                <div class="video-container" style="margin: 0; max-width: 100%;">
+                    <img src="assets/foto/WhatsApp Image 2026-12-01 at 01.49.49.jpeg" alt="SO CUTE😫😫" style="width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block;">
+                </div>
+            </div>
+            <p class="text-body" style="font-size: 13px; margin-top: 20px;">Every second with you is a treasure.</p>
+            <button class="next-btn" onclick="nextSection(this)">🤍</button>
+        </section>
+
+        <section>
+            <p class="subtitle">there's a message for you my love</p>
+            <h2 class="title-sub serif">To The One Who Holds My Heart</h2>
+            <div style="background: rgba(255, 255, 255, 0.03); border-left: 3px solid var(--accent); padding: 30px 40px; margin-top: 20px; max-width: 600px; border-radius: 0 15px 15px 0; box-shadow: 5px 5px 20px rgba(0,0,0,0.2);">
+                <p class="serif" style="font-size: 24px; font-style: italic; line-height: 1.8; color: #fff;">
+                    "I just wanted to remind you how much you mean to me.You make even ordinary days feel special and I'm so grateful to have you in my life.Thank you for always being there,making me smile and putting up with me.I honestly feel so lucky to call you mine.I love you so much and I'm always here for you."
+                </p>
+            </div>
+            <p class="text-body" style="font-size: 14px; margin-top: 25px;">My heart will never get tired of loving you my princess.</p>
+            <button class="next-btn" onclick="nextSection(this)">🤍</button>
+        </section>
+
+        <section>
+            <div style="font-size: 28px; letter-spacing: 10px; margin-bottom: 20px;">🌸🌺🌹</div>
+            <p class="subtitle">always & forever</p>
+            <h1 class="title-sub serif">You Are Loved<br>Beyond Words</h1>
+            <p class="text-body" style="font-size: 14px; max-width: 600px;">
+                No matter where life takes us, know that somewhere in the universe, there is a garden blooming with every feeling I have ever held for you. You deserve the world. You deserve all the flowers. You deserve everything.
+            </p>
+            <p class="serif" style="margin-top: 50px; font-style: italic; color: var(--text-muted); font-size:18px;">
+                made with love, just for you 🤍
+            </p>
+        </section>
+        
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
